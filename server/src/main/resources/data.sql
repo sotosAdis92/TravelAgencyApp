@@ -15,7 +15,6 @@ INSERT INTO Continent(name,population,land_area,image_url,map_url,created_at,upd
 VALUES('AFRICA',1393676444,30300000,'','',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 INSERT INTO Continent(name,population,land_area,image_url,map_url,created_at,updated_at);
 VALUES('ANTARCTICA',0,14200000,'','',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO Continent(name,population,land_area,image_url,map_url,created_at,updated_at);
 */
 /*
 INSERT INTO Country(name, population, continent_id, country_picture, country_map, created_at, updated_at)
