@@ -25,6 +25,8 @@ import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.Instant;
+
 @Service
 public class UserServiceImpl implements UserService{
     @Autowired
@@ -41,7 +43,7 @@ public class UserServiceImpl implements UserService{
         if(userRepository.existsByUsername(registerRequest.username())){
             throw new ResponseStatusException(HttpStatus.CONFLICT);
         }
-        User user = User.builder().username(registerRequest.username()).password(passwordEncoder.encode(registerRequest.password())).userRole("ROLE_USER").build();
+        User user = User.builder().username(registerRequest.username()).password(passwordEncoder.encode(registerRequest.password())).userRole("ROLE_USER").createdAt(Instant.now()).build();
         return userRepository.save(user);
     }
 
