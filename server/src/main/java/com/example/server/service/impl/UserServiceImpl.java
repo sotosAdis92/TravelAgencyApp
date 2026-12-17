@@ -29,21 +29,29 @@ import java.time.Instant;
 
 @Service
 public class UserServiceImpl implements UserService{
-    @Autowired
-    private UserRepository userRepository;
-    @Autowired
-    private PasswordEncoder passwordEncoder;
-    @Autowired
-    private AuthenticationManager authenticationManager;
-    @Autowired
-    private SecurityContextRepository securityContextRepository;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final AuthenticationManager authenticationManager;
+    private final SecurityContextRepository securityContextRepository;
+
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, AuthenticationManager authenticationManager, SecurityContextRepository securityContextRepository) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.authenticationManager = authenticationManager;
+        this.securityContextRepository = securityContextRepository;
+    }
 
     @Override
     public User register(RegisterRequest registerRequest) {
         if(userRepository.existsByUsername(registerRequest.username())){
             throw new ResponseStatusException(HttpStatus.CONFLICT);
         }
-        User user = User.builder().username(registerRequest.username()).password(passwordEncoder.encode(registerRequest.password())).userRole("ROLE_USER").createdAt(Instant.now()).build();
+        User user = User.builder()
+                .username(registerRequest.username())
+                .password(passwordEncoder.encode(registerRequest.password()))
+                .userRole("ROLE_USER")
+                .createdAt(Instant.now())
+                .build();
         return userRepository.save(user);
     }
 
