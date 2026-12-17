@@ -62,6 +62,17 @@ Built on **Spring Security**, the API enforces authentication and authorization 
 ### Rate Limiting/Anti-Spam Mechanism
 A configurable **rate limiter** protects the API from abuse and traffic spikes by controlling how many requests a client can make within a given time window. This safeguards service availability, prevents denial-of-service attempts, and ensures fair resource usage across all consumers.
 
+### API Security
+A unauthorized user is not allowed to access the application endpoints specified in the spring security filter chain config, the return of unathorized is handled by a global exception handler class
+Example of such a response is the following
+```
+{
+    "timestamp": "2026-12-17T16:13:08.318Z",
+    "status": 401,
+    "error": "Unauthorized",
+    "path": "/api/v1/continents"
+}
+```
 ---
 
 # ERD
