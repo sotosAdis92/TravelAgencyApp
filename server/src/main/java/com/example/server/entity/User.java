@@ -25,15 +25,19 @@ public class User {
     private String password;
 
     @Column(nullable = false)
+    private String email;
+
+    @Column(nullable = false)
     private String userRole;
 
     @Column(name = "created_at")
     private Instant createdAt;
 
-    public User(Long id, String username, String password, String userRole, Instant createdAt) {
+    public User(Long id, String username, String password,String email, String userRole, Instant createdAt) {
         this.id = id;
         this.username = username;
         this.password = password;
+        this.email = email;
         this.userRole = userRole;
         this.createdAt = createdAt;
     }
