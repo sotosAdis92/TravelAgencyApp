@@ -268,9 +268,6 @@ INSERT INTO Trip(capacity,category,cost,description,duration,map_image,picture,n
 VALUES (20,'GROUP', 2290, 'Discover the magic of Kenya',12,'/','/',9,'GOOD','Kenya - Masai Mara - Amboseli - Diani Beach',FALSE,118,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 INSERT INTO Trip(capacity,category,cost,description,duration,map_image,picture,nights,physical_condition,title,visa_required,country_id,created_at,updated_at)
-VALUES (20,'GROUP', 1890, 'Discover the magic of Costa Rica',8,'/','/',6,'GOOD','Costa Rica - San Jose - Arenal - Monteverde',FALSE,3,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-
-INSERT INTO Trip(capacity,category,cost,description,duration,map_image,picture,nights,physical_condition,title,visa_required,country_id,created_at,updated_at)
 VALUES (20,'GROUP', 11990, 'Discover the magic of Australia',23,'/','/',8,'ANY','Australia - Sydney - Melbourne - Great Ocean Road',FALSE,111,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 INSERT INTO Trip(capacity,category,cost,description,duration,map_image,picture,nights,physical_condition,title,visa_required,country_id,created_at,updated_at)
