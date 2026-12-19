@@ -25,8 +25,8 @@ public class AuthenticationController {
 
     @PostMapping("/register")
     public ResponseEntity<RegisterResponse> register(@Valid @RequestBody RegisterRequest registerRequest){
-        userService.register(registerRequest);
-        return new ResponseEntity<>(new RegisterResponse(registerRequest.username(),registerRequest.email()),HttpStatus.CREATED);
+        RegisterResponse registerResponse = userService.register(registerRequest);
+        return new ResponseEntity<>(registerResponse,HttpStatus.CREATED);
     }
 
     @PostMapping("/login")

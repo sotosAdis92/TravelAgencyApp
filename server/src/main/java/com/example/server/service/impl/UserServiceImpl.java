@@ -3,6 +3,7 @@ package com.example.server.service.impl;
 import com.example.server.dto.request.LoginRequest;
 import com.example.server.dto.request.RegisterRequest;
 import com.example.server.dto.response.LoginResponse;
+import com.example.server.dto.response.RegisterResponse;
 import com.example.server.entity.User;
 import com.example.server.repository.UserRepository;
 import com.example.server.service.UserService;
@@ -42,7 +43,7 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public User register(RegisterRequest registerRequest) {
+    public RegisterResponse register(RegisterRequest registerRequest) {
         if(userRepository.existsByUsername(registerRequest.username())){
             throw new ResponseStatusException(HttpStatus.CONFLICT);
         }
@@ -53,7 +54,9 @@ public class UserServiceImpl implements UserService{
                 .userRole("ROLE_USER")
                 .createdAt(Instant.now())
                 .build();
-        return userRepository.save(user);
+        userRepository.save(user);
+        RegisterResponse registerResponse = new RegisterResponse(user.getUsername(), user.getEmail());
+        return registerResponse;
     }
 
     @Override
