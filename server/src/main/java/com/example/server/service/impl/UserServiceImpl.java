@@ -70,7 +70,7 @@ public class UserServiceImpl implements UserService{
         SecurityContext securityContext = SecurityContextHolder.getContext();
         securityContext.setAuthentication(authentication);
         securityContextRepository.saveContext(securityContext,httpServletRequest,httpServletResponse);
-        LoginResponse loginResponse = new LoginResponse(loginRequest.username());
+        LoginResponse loginResponse = new LoginResponse(loginRequest.username(),getUserFromUsername(loginRequest.username()).getEmail());
         return loginResponse;
     }
 
