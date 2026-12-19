@@ -48,6 +48,7 @@ public class UserServiceImpl implements UserService{
         }
         User user = User.builder()
                 .username(registerRequest.username())
+                .email(registerRequest.email())
                 .password(passwordEncoder.encode(registerRequest.password()))
                 .userRole("ROLE_USER")
                 .createdAt(Instant.now())

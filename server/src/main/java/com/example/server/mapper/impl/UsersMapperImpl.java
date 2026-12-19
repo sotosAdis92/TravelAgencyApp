@@ -14,6 +14,7 @@ public class UsersMapperImpl implements UsersMapper {
         User user = new User(
                 null,
                 registerRequest.username(),
+                registerRequest.email(),
                 registerRequest.password(),
                 "ROLE_USER",
                 Instant.now()
@@ -23,7 +24,7 @@ public class UsersMapperImpl implements UsersMapper {
 
     @Override
     public RegisterResponse toDto(User user) {
-        RegisterResponse registerResponse = new RegisterResponse(user.getUsername());
+        RegisterResponse registerResponse = new RegisterResponse(user.getUsername(),user.getEmail());
         return registerResponse;
     }
 
