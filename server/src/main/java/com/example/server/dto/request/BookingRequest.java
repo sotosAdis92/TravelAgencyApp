@@ -11,8 +11,6 @@ public record BookingRequest(
         Long tripId,
         @NotNull(message = "User needed to make a booking")
         @Positive(message = "User id must be positive")
-        Long userId,
-        @NotNull(message = "Booked time cannot be null")
-        Instant bookedAt
+        Long userId
 ) {
 }
