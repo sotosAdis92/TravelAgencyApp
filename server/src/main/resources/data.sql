@@ -380,7 +380,7 @@ VALUES
 
 /* Trip picture inserts */
 /*
-INSERT INTO TripPicture(trip_id, url, created_at)
+INSERT INTO Trip_Picture(trip_id, url, created_at)
 VALUES
 (170, '', CURRENT_TIMESTAMP),
 (170, '', CURRENT_TIMESTAMP),
