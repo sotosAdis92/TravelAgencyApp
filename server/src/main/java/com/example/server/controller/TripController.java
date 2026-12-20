@@ -29,7 +29,7 @@ public class TripController {
             @RequestParam(required = false, name = "durationMin") Double durationMin,
             @RequestParam(required = false, name = "durationMax") Double durationMax,
             @RequestParam(required = false, name = "pageNo", defaultValue = "1") int pageNo,
-            @RequestParam(required = false, name = "pageSize", defaultValue = "10") int pageSize
+            @RequestParam(required = false, name = "pageSize", defaultValue = "15") int pageSize
     ){
         Page<TripResponse> trips = tripService.getTripsByCountryName(countryName,costMin,costMax,category,durationMin,durationMax, PageRequest.of(pageNo-1,pageSize));
         return new ResponseEntity<>(trips, HttpStatus.OK);
