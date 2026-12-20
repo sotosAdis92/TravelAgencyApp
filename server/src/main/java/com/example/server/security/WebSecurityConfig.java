@@ -37,9 +37,8 @@ public class WebSecurityConfig {
         httpSecurity.securityContext(sc -> sc.securityContextRepository(securityContextRepository()).requireExplicitSave(true))
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/v1/login","/api/v1/register","/error","/swagger-ui/**").permitAll()
-                        .requestMatchers("/api/v1/continents/**","/api/v1/countries/**","/api/v1/trips/**","/api/v1/logout/**").authenticated()
+                        .requestMatchers("/api/v1/continents/**","/api/v1/countries/**","/api/v1/trips/**","/api/v1/logout/**","/api/v1/bookings/**").authenticated()
                 ).addFilterBefore(rateLimitFilter, UsernamePasswordAuthenticationFilter.class)
                 .httpBasic(Customizer.withDefaults());
         return httpSecurity.build();

@@ -6,9 +6,11 @@ import com.example.server.dto.response.TripResponse;
 import com.example.server.entity.Booking;
 import com.example.server.entity.Trip;
 import com.example.server.entity.User;
+import com.example.server.exception.TripNotFoundException;
 import com.example.server.mapper.BookingMapper;
 import com.example.server.mapper.TripMapper;
 import com.example.server.repository.BookingRepository;
+import com.example.server.repository.TripRepository;
 import com.example.server.service.BookingService;
 import com.example.server.service.TripService;
 import org.springframework.stereotype.Service;
@@ -21,12 +23,14 @@ public class BookingServiceImpl implements BookingService {
     private final BookingMapper bookingMapper;
     private final TripService tripService;
     private final TripMapper tripMapper;
+    private final TripRepository tripRepository;
 
-    public BookingServiceImpl(BookingRepository bookingRepository, BookingMapper bookingMapper, TripService tripService, TripMapper tripMapper) {
+    public BookingServiceImpl(BookingRepository bookingRepository, BookingMapper bookingMapper, TripService tripService, TripMapper tripMapper, TripRepository tripRepository) {
         this.bookingRepository = bookingRepository;
         this.bookingMapper = bookingMapper;
         this.tripService = tripService;
         this.tripMapper = tripMapper;
+        this.tripRepository = tripRepository;
     }
 
     @Override
@@ -36,7 +40,7 @@ public class BookingServiceImpl implements BookingService {
     }
 
     public BookingResponse makeBooking(User user, BookingRequest bookingRequest){
-        Trip tripFromRequest = tripMapper.toEntity(tripService.findById(bookingRequest.tripId()));
+        Trip tripFromRequest = tripRepository.findById(bookingRequest.tripId()).orElseThrow(() -> new TripNotFoundException("Trip with this id was not found"));
         User userFromRequest = user;
         Booking booking = bookingMapper.toEntity(bookingRequest,tripFromRequest,userFromRequest);
         return bookingMapper.toDto(bookingRepository.save(booking));
