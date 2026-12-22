@@ -42,8 +42,15 @@ public class BookingServiceImpl implements BookingService {
     public BookingResponse makeBooking(User user, BookingRequest bookingRequest){
         Trip tripFromRequest = tripRepository.findById(bookingRequest.tripId()).orElseThrow(() -> new TripNotFoundException("Trip with this id was not found"));
         User userFromRequest = user;
-        Booking booking = bookingMapper.toEntity(bookingRequest,tripFromRequest,userFromRequest);
-        return bookingMapper.toDto(bookingRepository.save(booking));
+        if(tripFromRequest.getCapacity() == 0){
+            throw new RuntimeException("Cannot book, capacity is zero for this trip");
+        }
+        else{
+            tripFromRequest.setCapacity(tripFromRequest.getCapacity() - 1);
+            Booking booking = bookingMapper.toEntity(bookingRequest,tripFromRequest,userFromRequest);
+            return bookingMapper.toDto(bookingRepository.save(booking));
+        }
+
     }
 
     @Override
