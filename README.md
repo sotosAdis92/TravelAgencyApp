@@ -77,3 +77,7 @@ Example of such a response is the following
 
 # ERD
 ![alt text](https://github.com/sotosAdis92/TravelAgencyWebsite/blob/main/screenshots/ERDTourismWebAPI.JPG?raw=true)
+
+# License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE)
