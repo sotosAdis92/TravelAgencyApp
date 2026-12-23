@@ -9,5 +9,5 @@ import java.util.List;
 public interface FavoriteService {
     List<FavoriteResponse> findByUser(User user);
     FavoriteResponse addToFavorites(User user, FavoriteRequest favoriteRequest);
-    FavoriteResponse deleteFromFavorite(User user, Long id);
+    boolean deleteFromFavorite(User user, Long id);
 }
