@@ -5,15 +5,16 @@ import com.example.server.dto.response.FavoriteResponse;
 import com.example.server.entity.Favorite;
 import com.example.server.entity.Trip;
 import com.example.server.entity.User;
-import com.example.server.exception.FavoriteNotFoundException;
 import com.example.server.exception.TripNotFoundException;
 import com.example.server.mapper.FavoriteMapper;
 import com.example.server.repository.FavoriteRepository;
 import com.example.server.repository.TripRepository;
 import com.example.server.service.FavoriteService;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class FavoriteServiceImpl implements FavoriteService {
     private final FavoriteRepository favoriteRepository;
     private final FavoriteMapper favoriteMapper;

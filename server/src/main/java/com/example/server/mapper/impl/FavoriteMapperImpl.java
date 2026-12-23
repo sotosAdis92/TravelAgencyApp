@@ -6,10 +6,12 @@ import com.example.server.entity.Favorite;
 import com.example.server.entity.Trip;
 import com.example.server.entity.User;
 import com.example.server.mapper.FavoriteMapper;
+import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.util.List;
 
+@Component
 public class FavoriteMapperImpl implements FavoriteMapper {
     @Override
     public Favorite toEntity(FavoriteRequest favoriteRequest, Trip requestTrip, User requestUser) {
