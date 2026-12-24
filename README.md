@@ -39,7 +39,7 @@ mvnw.cmd spring-boot:run
 |POST    |/api/v1/register  |Register a new user into the database| - |{"username":,"password":}
 |POST    |/api/v1/login  |Login into account and start session| - |{"username":,"password":}
 |POST    |/api/v1/logout  |Stop session and destroy session data| - |{""}
-|POST    |/api/v1/booking  |Create a new booking| - |{"tripId":,"userId":,"bookedAt":}
+|POST    |/api/v1/booking  |Create a new booking| - |{"user_id":, trip_id":}
 |DELETE    |/api/v1/booking/my-bookings/{id}  |Delete a users booking| - |{""}
 |GET    |/api/v1/booking/my-bookings  |Get a users bookings| - |{""}
 |GET    |/api/v1/continents  |Get all continents from the database| - |{""}
@@ -48,6 +48,9 @@ mvnw.cmd spring-boot:run
 |GET    |/api/v1/countries/{id}  |Get country with id | - |{""}
 |GET    |/api/v1/trips |Get all trips by country| countryName, costMin, costMax, category, durationMin, durationMax, pageNo, pageSize|{""}
 |GET    |/api/v1/trips/{id}  |Get trip with id| - |{""}
+|POST    |/api/v1/favorites  |Add a trip to favorites| - |{"user_id":, trip_id":}
+|POST    |/api/v1/favorites/my-favorites/{id}  |Add a trip to favorites| - |{""}
+|GET    |/api/v1/favorites/my-favorites  |Get all the users favored trips| - |{""}
 
 
 
