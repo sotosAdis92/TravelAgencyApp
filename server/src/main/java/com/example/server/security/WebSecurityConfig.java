@@ -38,7 +38,14 @@ public class WebSecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/login","/api/v1/register","/error","/swagger-ui/**").permitAll()
-                        .requestMatchers("/api/v1/continents/**","/api/v1/countries/**","/api/v1/trips/**","/api/v1/logout/**","/api/v1/bookings/**").authenticated()
+                        .requestMatchers(
+                                "/api/v1/continents/**",
+                                "/api/v1/countries/**",
+                                "/api/v1/trips/**",
+                                "/api/v1/logout/**",
+                                "/api/v1/bookings/**",
+                                "/api/v1/favorites/**"
+                        ).authenticated()
                 ).addFilterBefore(rateLimitFilter, UsernamePasswordAuthenticationFilter.class)
                 .httpBasic(Customizer.withDefaults());
         return httpSecurity.build();
@@ -63,8 +70,14 @@ public class WebSecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource(){
         CorsConfiguration corsConfiguration = new CorsConfiguration();
-        corsConfiguration.setAllowedOrigins(List.of("https://worldtravel.top","https://www.worldtravel.top","http://localhost:8080"));
-        corsConfiguration.setAllowedMethods(List.of("GET","POST","DELETE","OPTIONS"));
+        corsConfiguration.setAllowedOrigins(List.of("" +
+                "https://worldtravel.top"
+                ,"https://www.worldtravel.top"
+                ,"http://localhost:8080"
+                ,"http://localhost:5137"
+                ,"http://localhost:3000"
+        ));
+        corsConfiguration.setAllowedMethods(List.of("GET","POST","DELETE","UPDATE","QUERY","OPTIONS"));
         corsConfiguration.setAllowedHeaders(List.of("Authorization","Content-Type","X-Requested-With","Accept","X-XSRF-TOKEN"));
         corsConfiguration.setAllowCredentials(true);
         UrlBasedCorsConfigurationSource s = new UrlBasedCorsConfigurationSource();
