@@ -49,7 +49,7 @@ mvnw.cmd spring-boot:run
 |GET    |/api/v1/trips |Get all trips by country| countryName, costMin, costMax, category, durationMin, durationMax, pageNo, pageSize|{""}
 |GET    |/api/v1/trips/{id}  |Get trip with id| - |{""}
 |POST    |/api/v1/favorites  |Add a trip to favorites| - |{"user_id":, trip_id":}
-|POST    |/api/v1/favorites/my-favorites/{id}  |Add a trip to favorites| - |{""}
+|DELETE    |/api/v1/favorites/my-favorites/{id}  |Remove a trip from favorites| - |{""}
 |GET    |/api/v1/favorites/my-favorites  |Get all the users favored trips| - |{""}
 
 
