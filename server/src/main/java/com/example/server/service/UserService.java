@@ -2,8 +2,7 @@ package com.example.server.service;
 
 import com.example.server.dto.request.LoginRequest;
 import com.example.server.dto.request.RegisterRequest;
-import com.example.server.dto.response.LoginResponse;
-import com.example.server.dto.response.RegisterResponse;
+import com.example.server.dto.response.*;
 import com.example.server.entity.User;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -14,4 +13,8 @@ public interface UserService {
     LoginResponse login(LoginRequest loginRequest, HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse);
     ResponseEntity<String> logout(HttpServletRequest httpServletRequest);
     User getUserFromUsername(String username);
+    OtpResponse sendOtp();
+    OtpResponse validateOtp();
+    ResetPasswordResponse resetPassword();
+    ChangePasswordResponse changePassword();
 }

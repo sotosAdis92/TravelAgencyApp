@@ -2,8 +2,7 @@ package com.example.server.service.impl;
 
 import com.example.server.dto.request.LoginRequest;
 import com.example.server.dto.request.RegisterRequest;
-import com.example.server.dto.response.LoginResponse;
-import com.example.server.dto.response.RegisterResponse;
+import com.example.server.dto.response.*;
 import com.example.server.entity.User;
 import com.example.server.repository.UserRepository;
 import com.example.server.service.UserService;
@@ -89,6 +88,26 @@ public class UserServiceImpl implements UserService{
     @Override
     public User getUserFromUsername(String username) {
         return userRepository.getUserByUsername(username);
+    }
+
+    @Override
+    public OtpResponse sendOtp() {
+        return null;
+    }
+
+    @Override
+    public OtpResponse validateOtp() {
+        return null;
+    }
+
+    @Override
+    public ResetPasswordResponse resetPassword() {
+        return null;
+    }
+
+    @Override
+    public ChangePasswordResponse changePassword() {
+        return null;
     }
 
 
