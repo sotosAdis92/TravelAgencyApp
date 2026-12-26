@@ -16,6 +16,7 @@ import java.time.Instant;
 public class Otp {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id",updatable = false)
     private Long id;
 
     @Column(name = "otp",nullable = false)
