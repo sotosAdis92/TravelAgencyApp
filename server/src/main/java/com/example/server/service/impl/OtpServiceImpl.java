@@ -2,6 +2,7 @@ package com.example.server.service.impl;
 
 import com.example.server.dto.request.EmailRequest;
 import com.example.server.dto.request.OtpRequest;
+import com.example.server.dto.request.OtpValidationRequest;
 import com.example.server.dto.response.OtpResponse;
 import com.example.server.entity.Otp;
 import com.example.server.mapper.OtpMapper;
@@ -38,5 +39,24 @@ public class OtpServiceImpl implements OtpService {
                 );
         emailService.sendEmail(emailRequest);
         return otpMapper.toDto(otpObj);
+    }
+
+    @Override
+    public OtpResponse validateOtp(OtpValidationRequest otpValidationRequest) {
+        Otp otp = otpRepository.findByEmail(otpValidationRequest.email());
+        if(otp == null){
+            return null;
+        }
+        if(otp.getExpires_at().isBefore(Instant.now())){
+            return null;
+        }
+        if(!otp.getOtp().equals(otpValidationRequest.otp())){
+            return null;
+        }
+        OtpResponse otpResponse = new OtpResponse(
+                otpValidationRequest.email(),
+                true
+        );
+        return otpResponse;
     }
 }
