@@ -28,6 +28,10 @@ public class OtpServiceImpl implements OtpService {
     }
 
     public OtpResponse sendOtp(OtpRequest otpRequest){
+        Otp existingOtp = otpRepository.findByEmail(otpRequest.email());
+        if(existingOtp !=null){
+            otpRepository.delete(existingOtp);
+        }
         String otp = AppUtils.generateOtp();
         Otp otpObj = new Otp(null,otp,otpRequest.email(), Instant.now(),Instant.now().plusSeconds(120));
         otpRepository.save(otpObj);

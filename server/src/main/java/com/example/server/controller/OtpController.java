@@ -1,6 +1,7 @@
 package com.example.server.controller;
 
 import com.example.server.dto.request.OtpRequest;
+import com.example.server.dto.request.OtpValidationRequest;
 import com.example.server.dto.response.OtpResponse;
 import com.example.server.service.OtpService;
 import org.springframework.http.HttpStatus;
@@ -22,6 +23,12 @@ public class OtpController {
     @PostMapping
     public ResponseEntity<OtpResponse> sendOtp(@RequestBody OtpRequest otpRequest){
         OtpResponse otpResponse = otpService.sendOtp(otpRequest);
+        return new ResponseEntity<>(otpResponse,HttpStatus.OK);
+    }
+
+    @PostMapping("/valid")
+    public ResponseEntity<OtpResponse> validateOtp(@RequestBody OtpValidationRequest otpValidationRequest){
+        OtpResponse otpResponse = otpService.validateOtp(otpValidationRequest);
         return new ResponseEntity<>(otpResponse,HttpStatus.OK);
     }
 }
