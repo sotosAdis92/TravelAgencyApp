@@ -51,6 +51,8 @@ mvnw.cmd spring-boot:run
 |POST    |/api/v1/favorites  |Add a trip to favorites| - |{"user_id":, trip_id":}
 |DELETE    |/api/v1/favorites/my-favorites/{id}  |Remove a trip from favorites| - |{""}
 |GET    |/api/v1/favorites/my-favorites  |Get all the users favored trips| - |{""}
+|POST    |/api/v1/otp  |Backend Sends an otp code via email to the user| - |{"email"}
+|POST   |/api/v1/otp/valid  |Backend get the otp input from the user and validates it| - |{"otp, email"}
 
 
 
@@ -60,7 +62,7 @@ Fully integrated **Swagger UI** provides a live, interactive reference for every
  **Access:** `/swagger-ui.html` (or `/swagger-ui/index.html` depending on your Springdoc setup)
 
 ### Robust Security with Spring Security
-Built on **Spring Security**, the API enforces authentication and authorization at every layer. It supports secure credential handling, role-based access control, and protection against common vulnerabilities such as CSRF and session fixation — ensuring only authorized users can access protected resources.
+Built on **Spring Security**, the API enforces authentication and authorization at every layer. It supports secure credential handling, role-based access control, and protection against common vulnerabilities such as CSRF and session fixation — ensuring only authorized users can access protected resources, And with an OTP (One time password) endpoint for extra 2FA (Two factor authentication) if needed.
 
 ### Rate Limiting/Anti-Spam Mechanism
 A configurable **rate limiter** protects the API from abuse and traffic spikes by controlling how many requests a client can make within a given time window. This safeguards service availability, prevents denial-of-service attempts, and ensures fair resource usage across all consumers.
