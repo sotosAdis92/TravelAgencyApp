@@ -27,6 +27,7 @@ public class CountryController {
         return new ResponseEntity<>(countries, HttpStatus.OK);
     }
 
+    @ApiResponse(responseCode = "200",description = "Country by id", content = {@Content(mediaType = "application/json", schema = @Schema(implementation = CountryResponse.class))})
     @GetMapping("/{id}")
     public ResponseEntity<CountryResponse> getCountry(@PathVariable("id") Long id){
         CountryResponse countryResponse = countryService.getCountryById(id);
