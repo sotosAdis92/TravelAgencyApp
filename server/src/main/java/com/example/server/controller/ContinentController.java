@@ -1,7 +1,6 @@
 package com.example.server.controller;
 
 import com.example.server.dto.response.ContinentResponse;
-import com.example.server.dto.response.CountryResponse;
 import com.example.server.service.ContinentService;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;

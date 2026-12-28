@@ -2,9 +2,13 @@ package com.example.server.controller;
 
 import com.example.server.dto.request.BookingRequest;
 import com.example.server.dto.response.BookingResponse;
+import com.example.server.dto.response.OtpResponse;
 import com.example.server.entity.User;
 import com.example.server.service.BookingService;
 import com.example.server.service.UserService;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -24,6 +28,7 @@ public class BookingController {
         this.userService = userService;
     }
 
+    @ApiResponse(responseCode = "200",description = "Get the users bookings for trips", content = {@Content(mediaType = "application/json", schema = @Schema(implementation = BookingResponse.class))})
     @GetMapping("/my-bookings")
     public ResponseEntity<List<BookingResponse>> getUserBookings(@AuthenticationPrincipal UserDetails userDetails){
         User user = userService.getUserFromUsername(userDetails.getUsername());
@@ -31,6 +36,7 @@ public class BookingController {
         return new ResponseEntity<>(bookingResponses,HttpStatus.OK);
     }
 
+    @ApiResponse(responseCode = "200",description = "Remove a booking made by the user", content = {@Content(mediaType = "application/json", schema = @Schema(implementation = OtpResponse.class))})
     @DeleteMapping("/my-bookings/{id}")
     public ResponseEntity<String> deleteBooking(@PathVariable("id") Long id, @AuthenticationPrincipal UserDetails userDetails){
         User user = userService.getUserFromUsername(userDetails.getUsername());
@@ -38,6 +44,7 @@ public class BookingController {
         return new ResponseEntity<>("Deleted the booking", HttpStatus.NO_CONTENT);
     }
 
+    @ApiResponse(responseCode = "200",description = "Make a new trip booking", content = {@Content(mediaType = "application/json", schema = @Schema(implementation = BookingResponse.class))})
     @PostMapping
     public ResponseEntity<BookingResponse> makeBooking(@AuthenticationPrincipal UserDetails userDetails, @RequestBody BookingRequest bookingRequest){
         User user = userService.getUserFromUsername(userDetails.getUsername());

@@ -1,7 +1,6 @@
 package com.example.server.controller;
 
 import com.example.server.dto.request.FavoriteRequest;
-import com.example.server.dto.response.CountryResponse;
 import com.example.server.dto.response.FavoriteResponse;
 import com.example.server.entity.User;
 import com.example.server.mapper.FavoriteMapper;

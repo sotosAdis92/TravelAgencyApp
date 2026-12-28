@@ -2,11 +2,11 @@ package com.example.server.controller;
 
 import com.example.server.dto.response.TripResponse;
 import com.example.server.service.TripService;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,6 +20,7 @@ public class TripController {
         this.tripService = tripService;
     }
 
+    @ApiResponse(responseCode = "200",description = "List of trips by country", content = {@Content(mediaType = "application/json", schema = @Schema(implementation = TripResponse.class))})
     @GetMapping
     public ResponseEntity<Page<TripResponse>> getTripsByCountry(
             @RequestParam(required = false, name = "countryName") String countryName,
@@ -35,6 +36,7 @@ public class TripController {
         return new ResponseEntity<>(trips, HttpStatus.OK);
     }
 
+    @ApiResponse(responseCode = "200",description = "Trip info by id", content = {@Content(mediaType = "application/json", schema = @Schema(implementation = TripResponse.class))})
     @GetMapping("/{id}")
     public ResponseEntity<TripResponse> getTrip(@PathVariable("id") Long id){
         TripResponse trip = tripService.findById(id);
