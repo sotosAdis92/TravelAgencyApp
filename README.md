@@ -89,13 +89,22 @@ Users can also sign in with their **Google account** via OAuth2. The `GET /api/v
 Fully integrated **Swagger UI** provides a live, interactive reference for every endpoint — including request payloads, response schemas, status codes, and authentication requirements. Developers can explore and test the API directly from the browser, making integration faster and more transparent.
  **Access:** `/swagger-ui.html` (or `/swagger-ui/index.html` depending on your Springdoc setup)
 
-### Robust Security with Spring Security
-Built on **Spring Security**, the API enforces authentication and authorization at every layer. It supports secure credential handling, role-based access control, and protection against common vulnerabilities such as CSRF and session fixation — ensuring only authorized users can access protected resources, And with an OTP (One time password) endpoint for extra 2FA (Two factor authentication) if needed.
+## Security
 
-### Rate Limiting/Anti-Spam Mechanism
+### Robust Security with Spring Security
+
+Built on **Spring Security**, the API enforces authentication and authorization at every layer. It supports:
+
+- Secure credential handling
+- Role-based access control
+- Protection against common vulnerabilities such as CSRF and session fixation
+
+This ensures only authorized users can access protected resources, and an **OTP (One-Time Password)** endpoint is available for extra **2FA (Two-Factor Authentication)** if needed.
+
+### Rate Limiting / Anti-Spam Mechanism
+
 A configurable **rate limiter** protects the API from abuse and traffic spikes by controlling how many requests a client can make within a given time window. This safeguards service availability, prevents denial-of-service attempts, and ensures fair resource usage across all consumers.
 
-### API Security
 A unauthorized user is not allowed to access the application endpoints specified in the spring security filter chain config, the return of unathorized is handled by a global exception handler class
 Example of such a response is the following
 ```
