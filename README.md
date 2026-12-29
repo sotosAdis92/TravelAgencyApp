@@ -53,6 +53,7 @@ mvnw.cmd spring-boot:run
 |GET    |/api/v1/favorites/my-favorites  |Get all the users favored trips| - |{""}
 |POST    |/api/v1/otp  |Backend Sends an otp code via email to the user| - |{"email"}
 |POST   |/api/v1/otp/valid  |Backend get the otp input from the user and validates it| - |{"otp, email"}
+|GET    |/api/v1/google/login |Google OAuth2 login credential redirect endpoint in the backend (Test via web browser)| - | {"OAuth2 user"}
 
 
 
