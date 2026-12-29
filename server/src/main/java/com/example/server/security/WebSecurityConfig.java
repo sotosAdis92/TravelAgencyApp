@@ -47,7 +47,8 @@ public class WebSecurityConfig {
                                 "/api/v1/favorites/**"
                         ).authenticated()
                 ).addFilterBefore(rateLimitFilter, UsernamePasswordAuthenticationFilter.class)
-                .httpBasic(Customizer.withDefaults());
+                .httpBasic(Customizer.withDefaults())
+                .oauth2Login(Customizer.withDefaults());
         return httpSecurity.build();
     }
     @Bean
