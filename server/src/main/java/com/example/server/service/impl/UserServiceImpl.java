@@ -20,12 +20,15 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
+import java.util.HashMap;
+import java.util.Map;
 
 @Service
 public class UserServiceImpl implements UserService{
@@ -91,24 +94,11 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public OtpResponse sendOtp() {
-        return null;
+    public Map<String, Object> getUserOAuthLogin(OAuth2User user) {
+        Map<String, Object> response = new HashMap<>();
+        response.put("name",user.getAttribute("name"));
+        response.put("email",user.getAttribute("email"));
+        return response;
     }
-
-    @Override
-    public OtpResponse validateOtp() {
-        return null;
-    }
-
-    @Override
-    public ResetPasswordResponse resetPassword() {
-        return null;
-    }
-
-    @Override
-    public ChangePasswordResponse changePassword() {
-        return null;
-    }
-
 
 }
