@@ -67,7 +67,9 @@ mvnw.cmd spring-boot:run
 |GET    |/api/v1/google/login |Google OAuth2 login credential redirect endpoint in the backend (Test via web browser)| - | {"OAuth2 user"}
 
 
+## Authentication
 
+The API supports **three authentication flows**, all handled by Spring Security:
 
 ### Interactive API Documentation
 Fully integrated **Swagger UI** provides a live, interactive reference for every endpoint — including request payloads, response schemas, status codes, and authentication requirements. Developers can explore and test the API directly from the browser, making integration faster and more transparent.
