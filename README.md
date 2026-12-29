@@ -70,6 +70,20 @@ mvnw.cmd spring-boot:run
 ## Authentication
 
 The API supports **three authentication flows**, all handled by Spring Security:
+### Session-Based Login
+
+Users register via `POST /api/v1/register` and log in via `POST /api/v1/login`. A successful login starts an HTTP session managed by Spring Security's JDBC session management, and `POST /api/v1/logout` destroys the session and its data.
+
+### OTP / Two-Factor Authentication
+
+An optional **OTP (One-Time Password)** flow provides extra 2FA:
+
+1. `POST /api/v1/otp` — the backend sends an OTP code to the user's email.
+2. `POST /api/v1/otp/valid` — the backend validates the OTP submitted by the user.
+
+### Google OAuth2 Login
+
+Users can also sign in with their **Google account** via OAuth2. The `GET /api/v1/google/login` endpoint handles the OAuth2 credential redirect in the backend. This flow is best tested directly in a web browser, as it involves the standard OAuth2 redirect dance with Google.
 
 ### Interactive API Documentation
 Fully integrated **Swagger UI** provides a live, interactive reference for every endpoint — including request payloads, response schemas, status codes, and authentication requirements. Developers can explore and test the API directly from the browser, making integration faster and more transparent.
