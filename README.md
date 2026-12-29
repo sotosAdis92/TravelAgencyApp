@@ -6,6 +6,17 @@ A backend web application for a travel agency (Ταξιδιωτικό Πρακτ
 
 The goal of this project was to build a simple API while learning user authentication through Spring Boot's JDBC session management and user details. As someone who loves travelling and geography, I chose to build a travel app instead of a geography quiz app. Inspired by popular travel websites and apps, I wanted to see what I could create while trying out new technologies and getting a better grasp of the Spring Boot framework and PostgreSQL database management. The core idea behind the API design was that a user should get the countries based on a continent they choose, then after seeing where the travel agency has travel plans to, choose a trip based on that country.
 
+## Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Language | Java JDK 25 |
+| Framework | Spring Boot 4.1.2 |
+| Database | PostgreSQL 17.10 |
+| Security | Spring Security (JDBC session management, OAuth2, OTP/2FA) |
+| API Docs | Swagger UI (Springdoc) |
+| Build Tool | Maven (Maven Wrapper included) |
+
 ## Prerequisites
 
 To run the project locally, you will need:
@@ -53,21 +64,47 @@ mvnw.cmd spring-boot:run
 |GET    |/api/v1/favorites/my-favorites  |Get all the users favored trips| - |{""}
 |POST    |/api/v1/otp  |Backend Sends an otp code via email to the user| - |{"email"}
 |POST   |/api/v1/otp/valid  |Backend get the otp input from the user and validates it| - |{"otp, email"}
+|GET    |/api/v1/google/login |Google OAuth2 login credential redirect endpoint in the backend (Test via web browser)| - | {"OAuth2 user"}
 
 
+## Authentication
 
+The API supports **three authentication flows**, all handled by Spring Security:
+### Session-Based Login
+
+Users register via `POST /api/v1/register` and log in via `POST /api/v1/login`. A successful login starts an HTTP session managed by Spring Security's JDBC session management, and `POST /api/v1/logout` destroys the session and its data.
+
+### OTP / Two-Factor Authentication
+
+An optional **OTP (One-Time Password)** flow provides extra 2FA:
+
+1. `POST /api/v1/otp` — the backend sends an OTP code to the user's email.
+2. `POST /api/v1/otp/valid` — the backend validates the OTP submitted by the user.
+
+### Google OAuth2 Login
+
+Users can also sign in with their **Google account** via OAuth2. The `GET /api/v1/google/login` endpoint handles the OAuth2 credential redirect in the backend. This flow is best tested directly in a web browser, as it involves the standard OAuth2 redirect dance with Google.
 
 ### Interactive API Documentation
 Fully integrated **Swagger UI** provides a live, interactive reference for every endpoint — including request payloads, response schemas, status codes, and authentication requirements. Developers can explore and test the API directly from the browser, making integration faster and more transparent.
  **Access:** `/swagger-ui.html` (or `/swagger-ui/index.html` depending on your Springdoc setup)
 
-### Robust Security with Spring Security
-Built on **Spring Security**, the API enforces authentication and authorization at every layer. It supports secure credential handling, role-based access control, and protection against common vulnerabilities such as CSRF and session fixation — ensuring only authorized users can access protected resources, And with an OTP (One time password) endpoint for extra 2FA (Two factor authentication) if needed.
+## Security
 
-### Rate Limiting/Anti-Spam Mechanism
+### Robust Security with Spring Security
+
+Built on **Spring Security**, the API enforces authentication and authorization at every layer. It supports:
+
+- Secure credential handling
+- Role-based access control
+- Protection against common vulnerabilities such as CSRF and session fixation
+
+This ensures only authorized users can access protected resources, and an **OTP (One-Time Password)** endpoint is available for extra **2FA (Two-Factor Authentication)** if needed.
+
+### Rate Limiting / Anti-Spam Mechanism
+
 A configurable **rate limiter** protects the API from abuse and traffic spikes by controlling how many requests a client can make within a given time window. This safeguards service availability, prevents denial-of-service attempts, and ensures fair resource usage across all consumers.
 
-### API Security
 A unauthorized user is not allowed to access the application endpoints specified in the spring security filter chain config, the return of unathorized is handled by a global exception handler class
 Example of such a response is the following
 ```
