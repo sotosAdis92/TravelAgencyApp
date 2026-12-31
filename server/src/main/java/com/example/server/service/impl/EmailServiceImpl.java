@@ -11,19 +11,17 @@ import org.springframework.stereotype.Service;
 @Service
 public class EmailServiceImpl implements EmailService {
     private final JavaMailSender mailSender;
+    private final String fromMail;
 
-    @Value("${spring.mail.username}")
-    private String emailSender;
-
-    public EmailServiceImpl(JavaMailSender mailSender, String emailSender) {
+    public EmailServiceImpl(JavaMailSender mailSender,@Value("${spring.mail.username}") String fromMail) {
         this.mailSender = mailSender;
-        this.emailSender = emailSender;
+        this.fromMail = fromMail;
     }
 
     public void sendEmail(EmailRequest emailRequest){
         try{
             SimpleMailMessage simpleMailMessage = new SimpleMailMessage();
-            simpleMailMessage.setFrom(emailSender);
+            simpleMailMessage.setFrom(fromMail);
             simpleMailMessage.setTo(emailRequest.recipient());
             simpleMailMessage.setText(emailRequest.messageBody());
             simpleMailMessage.setSubject(emailRequest.subject());
