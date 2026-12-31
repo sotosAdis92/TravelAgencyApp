@@ -47,7 +47,7 @@ public class WebSecurityConfig {
                                 "/api/v1/favorites/**"
                         ).authenticated()
                 )
-                .oauth2Login(Customizer.withDefaults())
+                .oauth2Login(oauth2 -> oauth2.defaultSuccessUrl("/api/v1/continents",true))
                 .addFilterBefore(rateLimitFilter, UsernamePasswordAuthenticationFilter.class)
                 .httpBasic(Customizer.withDefaults());
         return httpSecurity.build();
